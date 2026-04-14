@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>讀書會發言統計</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 讀書會發言統計</h1>
+      <div class="status-bar">
+        <span id="status" class="status connecting">⏳ 連線中...</span>
+        <span id="total-time">總發言時間：00:00</span>
+      </div>
+    </header>
+
+    <main>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">🎙️</div>
+        <p>尚無資料，等待會議開始…</p>
+        <p class="hint">主持人開啟 Google Meet 後，發言統計會自動出現</p>
+      </div>
+
+      <ul id="stats-list" class="stats-list hidden"></ul>
+    </main>
+
+    <footer>
+      <button id="btn-reset" class="btn btn-secondary" onclick="sendReset()">🔄 重置統計</button>
+      <a id="btn-export" class="btn btn-primary" href="/api/export" download="speaking-stats.csv">📥 匯出 CSV</a>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
